@@ -75,8 +75,13 @@
     }
 
     button:disabled {
-      opacity: 0.6;
-      cursor: wait;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #status {
+      color: #b91c1c;
+      font-size: 14px;
     }
 
     .footer {
@@ -109,13 +114,32 @@
     </p>
 
     <form
+      id="confirmForm"
       method="POST"
       action="https://tqoxpmriodiveyuydtpc.supabase.co/functions/v1/confirm-email-test"
     >
-      <button id="confirmButton" type="submit">
+
+      <input
+        type="hidden"
+        name="token_hash"
+        id="tokenHash"
+      >
+
+      <button
+        id="confirmButton"
+        type="submit"
+        disabled
+      >
         Confirm My Email
       </button>
+
     </form>
+
+    <p id="status" role="status"></p>
+
+    <noscript>
+      JavaScript is required to confirm your email.
+    </noscript>
 
     <div class="footer">
       &copy; 2026 Cindervanta Software.
@@ -125,14 +149,48 @@
   </div>
 
   <script>
-    document.querySelector("form")
-      .addEventListener("submit", function () {
-        const button =
-          document.getElementById("confirmButton");
+    const params = new URLSearchParams(
+      window.location.hash.substring(1)
+    );
 
-        button.disabled = true;
-        button.textContent = "Confirming...";
-      });
+    const token = params.get("token_hash");
+
+    const button =
+      document.getElementById("confirmButton");
+
+    const status =
+      document.getElementById("status");
+
+    const form =
+      document.getElementById("confirmForm");
+
+    if (token && token.length <= 512) {
+
+      document.getElementById("tokenHash").value =
+        token;
+
+      button.disabled = false;
+
+    } else {
+
+      button.disabled = true;
+
+      status.textContent =
+        "Invalid or missing confirmation link. Please open the link from your ScrubShift Pro verification email.";
+
+    }
+
+    form.addEventListener("submit", function (event) {
+
+      if (!token || token.length > 512) {
+        event.preventDefault();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Confirming...";
+
+    });
   </script>
 
 </body>
