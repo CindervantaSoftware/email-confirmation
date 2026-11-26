@@ -74,6 +74,11 @@
       background: #0f766e;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .footer {
       margin-top: 30px;
       font-size: 12px;
@@ -103,11 +108,14 @@
       address and activate your account.
     </p>
 
-    <button id="confirmButton" type="button">
-      Confirm My Email
-    </button>
-
-    <p id="status" role="status"></p>
+    <form
+      method="POST"
+      action="https://tqoxpmriodiveyuydtpc.supabase.co/functions/v1/confirm-email-test"
+    >
+      <button id="confirmButton" type="submit">
+        Confirm My Email
+      </button>
+    </form>
 
     <div class="footer">
       &copy; 2026 Cindervanta Software.
@@ -117,10 +125,13 @@
   </div>
 
   <script>
-    document.getElementById("confirmButton")
-      .addEventListener("click", function () {
-        document.getElementById("status").textContent =
-          "Confirmation button works. Test mode only.";
+    document.querySelector("form")
+      .addEventListener("submit", function () {
+        const button =
+          document.getElementById("confirmButton");
+
+        button.disabled = true;
+        button.textContent = "Confirming...";
       });
   </script>
 
