@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Confirm Email | ScrubShift Pro</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .brand {
+      color: #64748b;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    h1 {
+      color: #0f172a;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #0d9488;
+      font-size: 23px;
+    }
+
+    p {
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      background: #0d9488;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0f766e;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="brand">
+      CINDERVANTA SOFTWARE
+    </div>
+
+    <h1>ScrubShift Pro</h1>
+
+    <h2>Confirm Your Email</h2>
+
+    <p>
+      Thank you for registering with ScrubShift Pro.
+    </p>
+
+    <p>
+      Click the button below to confirm your email
+      address and activate your account.
+    </p>
+
+    <button id="confirmButton" type="button">
+      Confirm My Email
+    </button>
+
+    <p id="status" role="status"></p>
+
+    <div class="footer">
+      &copy; 2026 Cindervanta Software.
+      All rights reserved.
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("confirmButton")
+      .addEventListener("click", function () {
+        document.getElementById("status").textContent =
+          "Confirmation button works. Test mode only.";
+      });
+  </script>
+
+</body>
+</html>
